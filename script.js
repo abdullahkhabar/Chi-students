@@ -7,6 +7,23 @@ const DEFAULT_COURSES=[
  {id:6,code:'MA120',name:'Discrete Mathematics',teacher:'Dr. Hany',credits:2,desc:'Logic, sets, and mathematical foundations.'}];
 
 const ADMIN={user:'admin',pass:'admin123'};
+
+/* ===== Firebase config =====
+   املأ القيم التالية من إعدادات مشروعك في Firebase Console
+   (Project settings > Your apps > SDK setup). اتركها فارغة للعمل المحلي فقط. */
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyDBmbHsPnkzcajlvFvp_ba-9NvztoeJdEw",
+  authDomain:"chi-students.firebaseapp.com",
+  databaseURL:"https://chi-students-default-rtdb.firebaseio.com",
+  projectId:"chi-students",
+  storageBucket:"chi-students.firebasestorage.app",
+  messagingSenderId:"1084717887431",
+  appId:"1:1084717887431:web:8ee1c6ad904f107820f3e2",
+  measurementId:"G-2958MRXX8F"
+};
+const USE_FIREBASE=!!(FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.databaseURL);
+let db=null;
+
 let courses=JSON.parse(localStorage.getItem('ur_courses')||'null')||DEFAULT_COURSES.slice();
 let students=JSON.parse(localStorage.getItem('ur_students')||'[]');
 let registrations=JSON.parse(localStorage.getItem('ur_regs')||'[]');
@@ -14,7 +31,17 @@ let currentUser=null;
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){localStorage.setItem('ur_courses',JSON.stringify(courses));localStorage.setItem('ur_students',JSON.stringify(students));localStorage.setItem('ur_regs',JSON.stringify(registrations))}
+function save(){
+  if(USE_FIREBASE&&db){
+    db.ref('courses').set(courses);
+    db.ref('students').set(students);
+    db.ref('registrations').set(registrations);
+    return;
+  }
+  localStorage.setItem('ur_courses',JSON.stringify(courses));
+  localStorage.setItem('ur_students',JSON.stringify(students));
+  localStorage.setItem('ur_regs',JSON.stringify(registrations));
+}
 function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2400)}
 const course=id=>courses.find(c=>c.id===Number(id));
 const student=id=>students.find(s=>s.id===id);
@@ -175,5 +202,16 @@ $('menuBtn').onclick=()=>{document.body.classList.add('rtl-open');$('overlay').c
 $('menuClose').onclick=closeMenu;$('overlay').onclick=closeMenu;
 
 /* ===== Boot ===== */
+function initFirebase(){
+  try{
+    firebase.initializeApp(FIREBASE_CONFIG);
+    db=firebase.database();
+    db.ref('courses').on('value',snap=>{courses=snap.val()||[];if(currentUser)render()});
+    db.ref('students').on('value',snap=>{students=snap.val()||[];if(currentUser)render()});
+    db.ref('registrations').on('value',snap=>{registrations=snap.val()||[];if(currentUser)render()});
+    db.ref('courses').once('value').then(s=>{if(!s.val()||!s.val().length)db.ref('courses').set(DEFAULT_COURSES)});
+  }catch(err){console.warn('Firebase init failed, using local mode.',err);}
+}
 const saved=JSON.parse(sessionStorage.getItem('ur_user')||'null');
+if(USE_FIREBASE)initFirebase();
 if(saved){currentUser=saved;enterApp()}
