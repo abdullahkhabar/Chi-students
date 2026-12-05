@@ -52,7 +52,10 @@ const I18N={
     profileSaved:'تم تحديث البروفايل.',siteImage:'صورة الموقع',changeImage:'تغيير صورة الموقع',
     imageUpdated:'تم تحديث الصورة.',imageHint:'اختر صورة لعرضها في الصفحة الرئيسية.',
     universityManagement:'إدارة الجامعة',
-    footer:'Chi students • مبنية بـ HTML و CSS و JavaScript'
+    adminPanel:'لوحة الإدارة',
+    footer:'Chi students • مبنية بـ HTML و CSS و JavaScript',
+    date:'التاريخ',status:'الحالة',confirmed:'مؤكّد',unknown:'غير معروف',
+    noRecords:'لا توجد سجلات لعرضها بعد.',noStudentsFound:'لا يوجد طلاب. أضف أول طالب.'
   },
   en:{
     admin:'Admin',student:'Student',username:'Username',password:'Password',
@@ -106,7 +109,10 @@ const I18N={
     profileSaved:'Profile updated.',siteImage:'Site Image',changeImage:'Change Site Image',
     imageUpdated:'Image updated.',imageHint:'Choose an image to show on the home page.',
     universityManagement:'UNIVERSITY MANAGEMENT',
-    footer:'Chi students • Built with HTML, CSS and JavaScript'
+    adminPanel:'Admin Panel',
+    footer:'Chi students • Built with HTML, CSS and JavaScript',
+    date:'Date',status:'Status',confirmed:'Confirmed',unknown:'Unknown',
+    noRecords:'No records to display yet.',noStudentsFound:'No students found. Add your first student.'
   }
 };
 
@@ -120,24 +126,26 @@ function applyStatic(){
   document.body.classList.toggle('en',LANG==='en');
   document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
   document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});
-  const lt=document.getElementById('langToggle');if(lt)lt.textContent=LANG==='ar'?'English':'عربي';
-  const lt2=document.getElementById('langToggle2');if(lt2)lt2.textContent=LANG==='ar'?'English':'عربي';
+  const lt=document.getElementById('langToggle');if(lt)lt.textContent=LANG==='ar'?'English':'Arabic';
+  const lt2=document.getElementById('langToggle2');if(lt2)lt2.textContent=LANG==='ar'?'English':'Arabic';
+  const lt3=document.getElementById('langToggleL');if(lt3)lt3.textContent=LANG==='ar'?'English':'Arabic';
 }
 function applyTheme(){
   document.body.classList.toggle('dark',THEME==='dark');
   const tt=document.getElementById('themeToggle');if(tt)tt.textContent=THEME==='dark'?'☀️':'🌙';
   const tt2=document.getElementById('themeToggle2');if(tt2)tt2.textContent=THEME==='dark'?'☀️':'🌙';
+  const tt3=document.getElementById('themeToggleL');if(tt3)tt3.textContent=THEME==='dark'?'☀️':'🌙';
 }
-function refreshUI(){applyStatic();if(typeof window.refreshUI==='function')window.refreshUI()}
-function toggleLang(){LANG=LANG==='ar'?'en':'ar';localStorage.setItem('ur_lang',LANG);refreshUI()}
+function applyAll(){applyStatic();if(typeof window.refreshUI==='function')window.refreshUI()}
+function toggleLang(){LANG=LANG==='ar'?'en':'ar';localStorage.setItem('ur_lang',LANG);applyAll()}
 function toggleTheme(){THEME=THEME==='dark'?'light':'dark';localStorage.setItem('ur_theme',THEME);applyTheme()}
 
 document.addEventListener('DOMContentLoaded',()=>{
   applyStatic();applyTheme();
-  ['themeToggle','themeToggle2'].forEach(id=>{const e=document.getElementById(id);if(e)e.onclick=toggleTheme});
-  ['langToggle','langToggle2'].forEach(id=>{const e=document.getElementById(id);if(e)e.onclick=toggleLang});
+  ['themeToggle','themeToggle2','themeToggleL'].forEach(id=>{const e=document.getElementById(id);if(e)e.onclick=toggleTheme});
+  ['langToggle','langToggle2','langToggleL'].forEach(id=>{const e=document.getElementById(id);if(e)e.onclick=toggleLang});
 });
 /* Also apply immediately (scripts run at end of body) */
 applyStatic();applyTheme();
-['themeToggle','themeToggle2'].forEach(id=>{const e=document.getElementById(id);if(e)e.onclick=toggleTheme});
-['langToggle','langToggle2'].forEach(id=>{const e=document.getElementById(id);if(e)e.onclick=toggleLang});
+['themeToggle','themeToggle2','themeToggleL'].forEach(id=>{const e=document.getElementById(id);if(e)e.onclick=toggleTheme});
+['langToggle','langToggle2','langToggleL'].forEach(id=>{const e=document.getElementById(id);if(e)e.onclick=toggleLang});

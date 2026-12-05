@@ -222,6 +222,7 @@ body.dark .icon-btn:hover{color:#6ee7b7}
   position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
   padding:20px;background:linear-gradient(120deg,#0f172a,#134e4a 60%,#0ea47a);
 }
+body:not(.dark) .login{background:linear-gradient(120deg,#e2e8f0,#ccfbf1 60%,#99f6e4)}
 .login-card{
   width:min(400px,100%);background:var(--surface);border-radius:18px;padding:32px;
   box-shadow:0 30px 80px -20px rgba(0,0,0,.5);animation:fade .3s ease;
@@ -240,6 +241,9 @@ body.dark .icon-btn:hover{color:#6ee7b7}
 .logout{margin-inline-start:auto;background:#ef4444;border:0;color:#fff;width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:15px;transition:.18s;display:grid;place-items:center}
 .logout:hover{background:#dc2626;box-shadow:0 6px 16px -6px rgba(239,68,68,.8)}
 .logout svg{display:block}
+.admin-link{margin-inline-start:auto;color:#7dd3fc;text-decoration:none;font-size:12px;font-weight:700;background:rgba(255,255,255,.08);padding:8px 10px;border-radius:8px;white-space:nowrap}
+.admin-link:hover{background:rgba(255,255,255,.18)}
+.admin .logout{margin-inline-start:0}
 
 /* Row action buttons */
 .row-actions{display:flex;gap:6px}

@@ -59,10 +59,10 @@ window.refreshUI=()=>{if(currentUser)enterApp()};
 /* ===== Render ===== */
 function myRegs(){return isAdmin()?registrations():registrations().filter(r=>r.studentId===currentUser.id)}
 function tableRows(list,withStudent=true){
-  if(!list.length)return '<div class="empty">No records to display yet.</div>';
-  return `<table><thead><tr>${withStudent?'<th>Student</th>':''}<th>Course</th><th>Code</th><th>Date</th><th>Status</th>${isAdmin()?'<th></th>':''}</tr></thead><tbody>${list.map(r=>{
+  if(!list.length)return `<div class="empty">${t('noRecords')}</div>`;
+  return `<table><thead><tr>${withStudent?`<th>${t('student')}</th>`:''}<th>${t('courses')}</th><th>${t('code')}</th><th>${t('date')}</th><th>${t('status')}</th>${isAdmin()?'<th></th>':''}</tr></thead><tbody>${list.map(r=>{
     let s=student(r.studentId),c=course(r.courseId);
-    return `<tr>${withStudent?`<td>${s?esc(s.name):'Unknown'}</td>`:''}<td>${c?esc(c.name):'-'}</td><td>${c?c.code:'-'}</td><td>${esc(r.date)}</td><td><span class="badge">Confirmed</span></td>${isAdmin()?`<td><div class="row-actions"><button class="btn-sm btn-danger" data-delreg="${r.id}">Delete</button></div></td>`:''}</tr>`;
+    return `<tr>${withStudent?`<td>${s?esc(s.name):t('unknown')}</td>`:''}<td>${c?esc(c.name):'-'}</td><td>${c?c.code:'-'}</td><td>${esc(r.date)}</td><td><span class="badge">${t('confirmed')}</span></td>${isAdmin()?`<td><div class="row-actions"><button class="btn-sm btn-danger" data-delreg="${r.id}">${t('delete')}</button></div></td>`:''}</tr>`;
   }).join('')}</tbody></table>`;
 }
 function render(){
@@ -73,7 +73,7 @@ function render(){
   $('recent').innerHTML=tableRows([...myRegs()].reverse().slice(0,5),isAdmin());
 
   let q=$('studentSearch').value.toLowerCase(),found=students().filter(s=>(s.name+s.email+s.id).toLowerCase().includes(q));
-  $('studentsTable').innerHTML=found.length?`<table><thead><tr><th>Name</th><th>Student ID</th><th>Email</th><th>Registrations</th><th></th></tr></thead><tbody>${found.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.id)}</td><td>${esc(s.email)}</td><td>${registrations().filter(r=>r.studentId===s.id).length}</td><td><div class="row-actions"><button class="btn-sm btn-edit" data-editstu="${esc(s.id)}">Edit</button><button class="btn-sm btn-danger" data-delstu="${esc(s.id)}">Delete</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No students found. Add your first student.</div>';
+  $('studentsTable').innerHTML=found.length?`<table><thead><tr><th>${t('name')}</th><th>${t('studentId')}</th><th>${t('emailAddress')}</th><th>${t('registrations')}</th><th></th></tr></thead><tbody>${found.map(s=>`<tr><td>${esc(s.name)}</td><td>${esc(s.id)}</td><td>${esc(s.email)}</td><td>${registrations().filter(r=>r.studentId===s.id).length}</td><td><div class="row-actions"><button class="btn-sm btn-edit" data-editstu="${esc(s.id)}">${t('edit')}</button><button class="btn-sm btn-danger" data-delstu="${esc(s.id)}">${t('delete')}</button></div></td></tr>`).join('')}</tbody></table>`:`<div class="empty">${t('noStudentsFound')}</div>`;
 
   $('courseCards').innerHTML=courses().map(c=>{
     const already=!isAdmin()&&!!registrations().find(r=>r.courseId===c.id&&r.studentId===currentUser.id);

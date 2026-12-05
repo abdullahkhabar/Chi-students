@@ -115,6 +115,10 @@ $('resetDefaults').onclick=()=>{
 };
 
 /* ===== Site image ===== */
+$('siteImageFile').onchange=()=>{
+  const file=$('siteImageFile').files[0];
+  if(file){const r=new FileReader();r.onload=()=>{$('siteImagePreview').src=r.result};r.readAsDataURL(file);}
+};
 $('siteImageSave').onclick=()=>{
   const file=$('siteImageFile').files[0];
   if(!file)return toast(t('imageHint'));
