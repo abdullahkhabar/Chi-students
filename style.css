@@ -189,8 +189,9 @@ dialog .primary{width:100%;margin-top:6px}
 .login-form .primary{width:100%;margin-top:6px}
 .hint{font-size:11px;color:var(--muted);text-align:center;margin:14px 0 0}
 .hint b{color:var(--primary-dark)}
-.logout{margin-inline-start:auto;background:rgba(255,255,255,.1);border:0;color:#e2e8f0;width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:15px;transition:.18s}
-.logout:hover{background:var(--destructive,#ef4444);color:#fff}
+.logout{margin-inline-start:auto;background:#ef4444;border:0;color:#fff;width:34px;height:34px;border-radius:9px;cursor:pointer;font-size:15px;transition:.18s;display:grid;place-items:center}
+.logout:hover{background:#dc2626;box-shadow:0 6px 16px -6px rgba(239,68,68,.8)}
+.logout svg{display:block}
 
 /* Row action buttons */
 .row-actions{display:flex;gap:6px}
@@ -203,6 +204,25 @@ dialog .primary{width:100%;margin-top:6px}
 .btn-register:hover{filter:brightness(1.05)}
 .btn-register:disabled{background:#e2e8f0;color:#94a3b8;cursor:not-allowed}
 .course-actions{display:flex;gap:6px;margin-top:10px}
+.course .meta{font-size:11px;color:var(--accent);font-weight:700;margin-top:4px}
+.course .seats{font-size:11px;font-weight:700;color:var(--primary-dark);margin-top:2px}
+.course .seats.full{color:var(--destructive,#ef4444)}
+
+/* Admin page */
+.admin-page{background:var(--bg)}
+.admin-wrap{max-width:1100px;margin:0 auto;padding:0 22px 40px}
+.admin-head{height:96px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);margin-bottom:26px;flex-wrap:wrap}
+.admin-head-actions{display:flex;gap:10px;align-items:center}
+.admin-head-actions .btn-sm{text-decoration:none;font-size:13px;padding:10px 14px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.inline-form{margin:6px 0 22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.inline-form label{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.inline-form label input,.inline-form label select{margin-top:6px;font-size:13px;padding:10px 12px}
+.form-actions{display:flex;gap:10px;align-items:center;margin-top:14px}
+.form-actions .btn-sm{padding:10px 14px}
+@media(max-width:860px){.admin-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}.admin-head{height:auto;padding:16px 0}}
 
 /* Responsive */
 @media(max-width:900px){

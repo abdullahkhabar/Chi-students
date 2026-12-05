@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chi students | إدارة المواد والدكاترة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+
+<!-- Password gate -->
+<div id="gate" class="login">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="logo">C</div>
+      <div class="brand-text"><strong>Chi students</strong><small>ADMIN AREA</small></div>
+    </div>
+    <form id="gateForm" class="login-form">
+      <label>Password<input id="gatePass" type="password" required></label>
+      <button class="primary">Enter</button>
+      <p class="hint">هذه كلمة مرور بسيطة لمنع العبث فقط — ليست أماناً حقيقياً.</p>
+    </form>
+  </div>
+</div>
+
+<!-- Admin content -->
+<div id="adminApp" class="admin-wrap" hidden>
+  <header class="admin-head">
+    <div class="head-title">
+      <small>CHI STUDENTS — MANAGEMENT</small>
+      <h1>إدارة المواد والدكاترة</h1>
+    </div>
+    <div class="admin-head-actions">
+      <button class="btn-sm btn-danger" id="resetDefaults">استرجاع البيانات الأصلية</button>
+      <a class="btn-sm btn-edit" href="index.html">العودة للموقع</a>
+    </div>
+  </header>
+
+  <div class="admin-grid">
+    <!-- Courses -->
+    <section class="panel">
+      <h3>المواد (Courses)</h3>
+      <form id="courseForm" class="inline-form">
+        <input type="hidden" id="editCourseId">
+        <div class="grid2">
+          <label>Code<input id="courseCode" required></label>
+          <label>Name<input id="courseName" required></label>
+          <label>Doctor<select id="courseDoctor" required></select></label>
+          <label>Credits<input id="courseCredits" type="number" min="1" max="6" required></label>
+          <label>Day<input id="courseDay" placeholder="Sunday"></label>
+          <label>Time<input id="courseTime" placeholder="09:00-11:00"></label>
+          <label>Seats<input id="courseSeats" type="number" min="1" required></label>
+          <label>Description<input id="courseDesc" required></label>
+        </div>
+        <div class="form-actions">
+          <button class="primary" id="courseSave">Save Course</button>
+          <button type="button" class="btn-sm btn-edit" id="courseCancel" hidden>Cancel</button>
+        </div>
+      </form>
+      <div id="coursesTable"></div>
+    </section>
+
+    <!-- Doctors -->
+    <section class="panel">
+      <h3>الدكاترة (Doctors)</h3>
+      <form id="doctorForm" class="inline-form">
+        <input type="hidden" id="editDoctorId">
+        <div class="grid2">
+          <label>Name<input id="doctorName" required></label>
+          <label>Department<input id="doctorDept" required></label>
+          <label>Email<input id="doctorEmail" type="email" required></label>
+        </div>
+        <div class="form-actions">
+          <button class="primary" id="doctorSave">Save Doctor</button>
+          <button type="button" class="btn-sm btn-edit" id="doctorCancel" hidden>Cancel</button>
+        </div>
+      </form>
+      <div id="doctorsTable"></div>
+    </section>
+  </div>
+
+  <footer>Chi students • Management</footer>
+</div>
+
+<div id="toast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

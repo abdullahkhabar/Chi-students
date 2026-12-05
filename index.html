@@ -55,7 +55,7 @@
     <div class="admin">
       <span class="dot"></span>
       <span id="roleLabel">Administrator</span>
-      <button id="logout" class="logout" title="Logout">⏻</button>
+      <button id="logout" class="logout" title="Logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17"/><circle cx="13" cy="12" r="1"/></svg></button>
     </div>
   </aside>
 
@@ -163,8 +163,11 @@
     <input type="hidden" id="editCourseId">
     <label>Code<input id="courseCode" required></label>
     <label>Name<input id="courseName" required></label>
-    <label>Teacher<input id="courseTeacher" required></label>
+    <label>Doctor<select id="regCourseDoctor" required></select></label>
     <label>Credits<input id="courseCredits" type="number" min="1" max="6" required></label>
+    <label>Day<input id="courseDay" placeholder="e.g. Sunday"></label>
+    <label>Time<input id="courseTime" placeholder="e.g. 09:00-11:00"></label>
+    <label>Seats<input id="courseSeats" type="number" min="1" required></label>
     <label>Description<input id="courseDesc" required></label>
     <button class="primary">Save Course</button>
   </form>
@@ -173,6 +176,7 @@
 <div id="toast"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
+<script src="data.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
