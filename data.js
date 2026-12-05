@@ -41,7 +41,7 @@ const DB=(function(){
     state.courses=(state.courses||[]).map(c=>({
       id:c.id,code:c.code||'',name:c.name||'',credits:Number(c.credits)||0,
       doctorId:c.doctorId!=null?Number(c.doctorId):null,
-      day:c.day||'',time:c.time||'',seats:Number(c.seats)||0,
+      day:c.day||'',time:c.time||'',seats:(Number(c.seats)>0?Number(c.seats):30),
       desc:c.desc||c.description||''
     }));
     state.doctors=(state.doctors||[]).map(d=>({id:d.id,name:d.name||'',dept:d.dept||'',email:d.email||''}));
