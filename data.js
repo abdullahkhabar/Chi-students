@@ -35,7 +35,7 @@ const DB=(function(){
   const hasFB=!!(FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.databaseURL);
   let db=null;
   const listeners=[];
-  const state={courses:[],doctors:[],students:[],registrations:[]};
+  const state={courses:[],doctors:[],students:[],registrations:[],settings:{heroImage:''}};
 
   function normalize(){
     state.courses=(state.courses||[]).map(c=>({
@@ -47,6 +47,7 @@ const DB=(function(){
     state.doctors=(state.doctors||[]).map(d=>({id:d.id,name:d.name||'',dept:d.dept||'',email:d.email||''}));
     state.students=state.students||[];
     state.registrations=state.registrations||[];
+    state.settings=state.settings||{heroImage:''};
   }
   function notify(){listeners.forEach(fn=>{try{fn(state)}catch(e){console.error(e)}})}
   function persistLocal(){
@@ -55,6 +56,7 @@ const DB=(function(){
       localStorage.setItem('ur_doctors',JSON.stringify(state.doctors));
       localStorage.setItem('ur_students',JSON.stringify(state.students));
       localStorage.setItem('ur_regs',JSON.stringify(state.registrations));
+      localStorage.setItem('ur_settings',JSON.stringify(state.settings));
     }catch(e){}
   }
   function loadLocal(){
@@ -63,6 +65,7 @@ const DB=(function(){
       state.doctors=JSON.parse(localStorage.getItem('ur_doctors')||'null')||DEFAULT_DOCTORS.slice();
       state.students=JSON.parse(localStorage.getItem('ur_students')||'[]');
       state.registrations=JSON.parse(localStorage.getItem('ur_regs')||'[]');
+      state.settings=JSON.parse(localStorage.getItem('ur_settings')||'null')||{heroImage:''};
     }catch(e){state.courses=DEFAULT_COURSES.slice();state.doctors=DEFAULT_DOCTORS.slice();}
     normalize();
   }
@@ -72,6 +75,7 @@ const DB=(function(){
       db.ref('doctors').set(state.doctors);
       db.ref('students').set(state.students);
       db.ref('registrations').set(state.registrations);
+      db.ref('settings').set(state.settings);
     }
     persistLocal();
     notify();
@@ -86,6 +90,7 @@ const DB=(function(){
         db.ref('doctors').on('value',s=>{state.doctors=s.val()||[];normalize();notify()});
         db.ref('students').on('value',s=>{state.students=s.val()||[];notify()});
         db.ref('registrations').on('value',s=>{state.registrations=s.val()||[];notify()});
+        db.ref('settings').on('value',s=>{state.settings=s.val()||{heroImage:''};notify()});
         db.ref('doctors').once('value').then(s=>{if(!s.val()||!s.val().length)db.ref('doctors').set(DEFAULT_DOCTORS)});
         db.ref('courses').once('value').then(s=>{if(!s.val()||!s.val().length)db.ref('courses').set(DEFAULT_COURSES)});
       }catch(e){console.warn('Firebase init failed, local mode.',e)}

@@ -20,63 +20,63 @@ $('gateForm').onsubmit=e=>{
   if($('gatePass').value===ADMIN_PASSWORD){
     $('gate').hidden=true;$('adminApp').hidden=false;
     render();
-  }else toast('كلمة المرور غير صحيحة.');
+  }else toast(t('loginFailed'));
 };
 
 /* ===== Render tables ===== */
 function render(){
-  // doctor options for the course form
-  const opts='<option value="">— Select Doctor —</option>'+doctors().map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('');
+  const prev=$('siteImagePreview');
+  if(prev){const src=(S().settings&&S().settings.heroImage)||'hero.png';if(prev.getAttribute('src')!==src)prev.src=src;}
+  const opts=`<option value="">${t('selectDoctor')}</option>`+doctors().map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('');
   const keep=$('courseDoctor').value;
   $('courseDoctor').innerHTML=opts;
   if(keep)$('courseDoctor').value=keep;
 
-  // courses table
-  $('coursesTable').innerHTML=courses().length?`<table><thead><tr><th>Code</th><th>Name</th><th>Doctor</th><th>Credits</th><th>Day</th><th>Time</th><th>Seats</th><th></th></tr></thead><tbody>${courses().map(c=>`<tr><td>${esc(c.code)}</td><td>${esc(c.name)}</td><td>${esc(doctorName(c.doctorId))}</td><td>${c.credits}</td><td>${esc(c.day)}</td><td>${esc(c.time)}</td><td>${c.seats}</td><td><div class="row-actions"><button class="btn-sm btn-edit" data-editcourse="${c.id}">Edit</button><button class="btn-sm btn-danger" data-delcourse="${c.id}">Delete</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا توجد مواد.</div>';
+  $('coursesTable').innerHTML=courses().length?`<table><thead><tr><th>${t('code')}</th><th>${t('name')}</th><th>${t('doctor')}</th><th>${t('credits')}</th><th>${t('day')}</th><th>${t('time')}</th><th>${t('seats')}</th><th></th></tr></thead><tbody>${courses().map(c=>`<tr><td>${esc(c.code)}</td><td>${esc(c.name)}</td><td>${esc(doctorName(c.doctorId))}</td><td>${c.credits}</td><td>${esc(c.day)}</td><td>${esc(c.time)}</td><td>${c.seats}</td><td><div class="row-actions"><button class="btn-sm btn-edit" data-editcourse="${c.id}">${t('edit')}</button><button class="btn-sm btn-danger" data-delcourse="${c.id}">${t('delete')}</button></div></td></tr>`).join('')}</tbody></table>`:`<div class="empty">${t('noCourses')}</div>`;
 
-  // doctors table
-  $('doctorsTable').innerHTML=doctors().length?`<table><thead><tr><th>Name</th><th>Department</th><th>Email</th><th></th></tr></thead><tbody>${doctors().map(d=>`<tr><td>${esc(d.name)}</td><td>${esc(d.dept)}</td><td>${esc(d.email)}</td><td><div class="row-actions"><button class="btn-sm btn-edit" data-editdoctor="${d.id}">Edit</button><button class="btn-sm btn-danger" data-deldoctor="${d.id}">Delete</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty">لا يوجد دكاترة.</div>';
+  $('doctorsTable').innerHTML=doctors().length?`<table><thead><tr><th>${t('name')}</th><th>${t('department')}</th><th>${t('emailAddress')}</th><th></th></tr></thead><tbody>${doctors().map(d=>`<tr><td>${esc(d.name)}</td><td>${esc(d.dept)}</td><td>${esc(d.email)}</td><td><div class="row-actions"><button class="btn-sm btn-edit" data-editdoctor="${d.id}">${t('edit')}</button><button class="btn-sm btn-danger" data-deldoctor="${d.id}">${t('delete')}</button></div></td></tr>`).join('')}</tbody></table>`:`<div class="empty">${t('noDoctors')}</div>`;
 }
 DB.subscribe(render);
+window.refreshUI=render;
 
 /* ===== Course form ===== */
 function resetCourseForm(){
   $('courseForm').reset();$('editCourseId').value='';
-  $('courseSave').textContent='Save Course';$('courseCancel').hidden=true;
+  $('courseSave').textContent=t('saveCourse');$('courseCancel').hidden=true;
 }
 $('courseCancel').onclick=resetCourseForm;
 $('courseForm').onsubmit=e=>{
   e.preventDefault();
   const editId=$('editCourseId').value;
   const code=$('courseCode').value.trim(),name=$('courseName').value.trim(),doctorId=Number($('courseDoctor').value)||null,credits=Number($('courseCredits').value),day=$('courseDay').value.trim(),time=$('courseTime').value.trim(),seats=Number($('courseSeats').value),desc=$('courseDesc').value.trim();
-  if(!code)return toast('أدخل كود المادة.');
-  if(!name)return toast('أدخل اسم المادة.');
-  if(!doctorId)return toast('اختر الدكتور.');
-  if(!(credits>0))return toast('الساعات يجب أن تكون رقماً موجباً.');
-  if(!(seats>0))return toast('عدد الأماكن يجب أن يكون رقماً موجباً.');
-  if(courses().some(c=>c.code.toLowerCase()===code.toLowerCase()&&c.id!==Number(editId)))return toast('كود المادة موجود مسبقاً.');
+  if(!code)return toast(t('errCode'));
+  if(!name)return toast(t('errName'));
+  if(!doctorId)return toast(t('selectDoctor'));
+  if(!(credits>0))return toast(t('errCredits'));
+  if(!(seats>0))return toast(t('errSeats'));
+  if(courses().some(c=>c.code.toLowerCase()===code.toLowerCase()&&c.id!==Number(editId)))return toast(t('errCourseCode'));
   if(editId){Object.assign(courses().find(c=>c.id===Number(editId)),{code,name,doctorId,credits,day,time,seats,desc});}
   else courses().push({id:Date.now(),code,name,doctorId,credits,day,time,seats,desc});
-  DB.save();resetCourseForm();toast(editId?'تم تحديث المادة.':'تمت إضافة المادة.');
+  DB.save();resetCourseForm();toast(editId?t('regCourseUpdated'):t('regCourseAdded'));
 };
 
 /* ===== Doctor form ===== */
 function resetDoctorForm(){
   $('doctorForm').reset();$('editDoctorId').value='';
-  $('doctorSave').textContent='Save Doctor';$('doctorCancel').hidden=true;
+  $('doctorSave').textContent=t('saveDoctor');$('doctorCancel').hidden=true;
 }
 $('doctorCancel').onclick=resetDoctorForm;
 $('doctorForm').onsubmit=e=>{
   e.preventDefault();
   const editId=$('editDoctorId').value;
   const name=$('doctorName').value.trim(),dept=$('doctorDept').value.trim(),email=$('doctorEmail').value.trim();
-  if(!name)return toast('أدخل اسم الدكتور.');
-  if(!dept)return toast('أدخل القسم.');
-  if(!email)return toast('أدخل الإيميل.');
-  if(doctors().some(d=>d.email.toLowerCase()===email.toLowerCase()&&d.id!==Number(editId)))return toast('الإيميل موجود مسبقاً.');
+  if(!name)return toast(t('errName'));
+  if(!dept)return toast(t('errDept'));
+  if(!email)return toast(t('errEmailReq'));
+  if(doctors().some(d=>d.email.toLowerCase()===email.toLowerCase()&&d.id!==Number(editId)))return toast(t('errEmail'));
   if(editId){Object.assign(doctors().find(d=>d.id===Number(editId)),{name,dept,email});}
   else doctors().push({id:Date.now(),name,dept,email});
-  DB.save();resetDoctorForm();toast(editId?'تم تحديث الدكتور.':'تمت إضافة الدكتور.');
+  DB.save();resetDoctorForm();toast(editId?t('doctorUpdated'):t('doctorAdded'));
 };
 
 /* ===== Row actions (delegation) ===== */
@@ -85,34 +85,44 @@ document.addEventListener('click',e=>{
   if(b.dataset.editcourse){
     const c=courses().find(x=>x.id===Number(b.dataset.editcourse));if(!c)return;
     $('editCourseId').value=c.id;$('courseCode').value=c.code;$('courseName').value=c.name;$('courseDoctor').value=c.doctorId||'';$('courseCredits').value=c.credits;$('courseDay').value=c.day||'';$('courseTime').value=c.time||'';$('courseSeats').value=c.seats||'';$('courseDesc').value=c.desc||'';
-    $('courseSave').textContent='Update Course';$('courseCancel').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
+    $('courseSave').textContent=t('updateCourse');$('courseCancel').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
   }
   else if(b.dataset.delcourse){
     const id=Number(b.dataset.delcourse);
-    if(!confirm('حذف المادة؟ سيتم حذف تسجيلاتها أيضاً.'))return;
+    if(!confirm(t('confirmDeleteCourse')))return;
     S().courses=S().courses.filter(c=>c.id!==id);
     S().registrations=S().registrations.filter(r=>r.courseId!==id);
-    DB.save();toast('تم حذف المادة.');
+    DB.save();toast(t('courseDeleted'));
   }
   else if(b.dataset.editdoctor){
     const d=doctors().find(x=>x.id===Number(b.dataset.editdoctor));if(!d)return;
     $('editDoctorId').value=d.id;$('doctorName').value=d.name;$('doctorDept').value=d.dept;$('doctorEmail').value=d.email;
-    $('doctorSave').textContent='Update Doctor';$('doctorCancel').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
+    $('doctorSave').textContent=t('updateDoctor');$('doctorCancel').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
   }
   else if(b.dataset.deldoctor){
     const id=Number(b.dataset.deldoctor);
-    if(!confirm('حذف الدكتور؟ المواد المرتبطة ستظهر بدون دكتور.'))return;
+    if(!confirm(t('confirmDeleteDoctor')))return;
     S().doctors=S().doctors.filter(d=>d.id!==id);
     S().courses=S().courses.map(c=>c.doctorId===id?{...c,doctorId:null}:c);
-    DB.save();toast('تم حذف الدكتور.');
+    DB.save();toast(t('doctorDeleted'));
   }
 });
 
 /* ===== Reset to defaults ===== */
 $('resetDefaults').onclick=()=>{
-  if(!confirm('استرجاع البيانات الأصلية؟ سيتم حذف كل التعديلات.'))return;
-  DB.resetDefaults();resetCourseForm();resetDoctorForm();toast('تم استرجاع البيانات الأصلية.');
+  if(!confirm(t('confirmReset')))return;
+  DB.resetDefaults();resetCourseForm();resetDoctorForm();toast(t('resetDone'));
+};
+
+/* ===== Site image ===== */
+$('siteImageSave').onclick=()=>{
+  const file=$('siteImageFile').files[0];
+  if(!file)return toast(t('imageHint'));
+  const r=new FileReader();
+  r.onload=()=>{S().settings=S().settings||{heroImage:''};S().settings.heroImage=r.result;DB.save();toast(t('imageUpdated'));render()};
+  r.readAsDataURL(file);
 };
 
 /* ===== Boot ===== */
 DB.init();
+render();

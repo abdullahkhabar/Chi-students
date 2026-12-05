@@ -15,25 +15,25 @@
 <div id="login" class="login">
   <div class="login-card">
     <div class="login-brand">
-      <div class="logo">C</div>
+      <div class="logo"><span class="chi">chi</span><span class="students">students</span></div>
       <div class="brand-text"><strong>Chi students</strong><small>STUDENT PORTAL</small></div>
     </div>
     <div class="login-tabs">
-      <button class="ltab active" data-role="admin">Admin</button>
-      <button class="ltab" data-role="student">Student</button>
+      <button class="ltab active" data-role="admin" data-i18n="admin">Admin</button>
+      <button class="ltab" data-role="student" data-i18n="student">Student</button>
     </div>
 
     <form id="adminLogin" class="login-form">
-      <label>Username<input id="adminUser" autocomplete="username" required></label>
-      <label>Password<input id="adminPass" type="password" autocomplete="current-password" required></label>
-      <button class="primary">Login as Admin</button>
+      <label data-i18n="username">Username<input id="adminUser" autocomplete="username" required></label>
+      <label data-i18n="password">Password<input id="adminPass" type="password" autocomplete="current-password" required></label>
+      <button class="primary" data-i18n="loginAdmin">Login as Admin</button>
     </form>
 
     <form id="studentLogin" class="login-form" hidden>
-      <label>Student ID<input id="stuId" required></label>
-      <label>Password<input id="stuPass" type="password" required></label>
-      <button class="primary">Login as Student</button>
-      <p class="hint">Use the ID and password created by the admin.</p>
+      <label data-i18n="studentId">Student ID<input id="stuId" required></label>
+      <label data-i18n="password">Password<input id="stuPass" type="password" required></label>
+      <button class="primary" data-i18n="loginStudent">Login as Student</button>
+      <p class="hint" data-i18n="studentHint">Use the ID and password created by the admin.</p>
     </form>
   </div>
 </div>
@@ -42,15 +42,16 @@
 <div class="app" id="app" hidden>
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="logo">C</div>
+      <div class="logo"><span class="chi">chi</span><span class="students">students</span></div>
       <div class="brand-text"><strong>Chi students</strong><small>STUDENT PORTAL</small></div>
       <button class="menu-close" id="menuClose" aria-label="إغلاق">×</button>
     </div>
     <nav>
-      <button class="nav active" data-page="dashboard"><span>▦</span> Dashboard</button>
-      <button class="nav admin-only" data-page="students"><span>♙</span> Students</button>
-      <button class="nav" data-page="courses"><span>▤</span> <span class="lbl">Courses</span></button>
-      <button class="nav" data-page="registrations"><span>☷</span> Registrations</button>
+      <button class="nav active" data-page="dashboard"><span>▦</span> <span data-i18n="dashboard">Dashboard</span></button>
+      <button class="nav admin-only" data-page="students"><span>♙</span> <span data-i18n="students">Students</span></button>
+      <button class="nav" data-page="courses"><span>▤</span> <span data-i18n="courses">Courses</span></button>
+<button class="nav" data-page="registrations"><span>☷</span> <span data-i18n="registrations">Registrations</span></button>
+      <button class="nav student-only" data-page="profile"><span>◉</span> <span data-i18n="profile">Profile</span></button>
     </nav>
     <div class="admin">
       <span class="dot"></span>
@@ -68,7 +69,11 @@
         <small>UNIVERSITY MANAGEMENT</small>
         <h1 id="title">Dashboard</h1>
       </div>
-      <button class="primary admin-only" id="quick">+ New Registration</button>
+      <div class="head-actions">
+        <button class="icon-btn" id="themeToggle" title="Dark mode">🌙</button>
+        <button class="icon-btn" id="langToggle" title="Language">عربي</button>
+        <button class="primary admin-only" id="quick" data-i18n="newRegistration">+ New Registration</button>
+      </div>
     </header>
 
     <section id="dashboard" class="page active">
@@ -82,8 +87,8 @@
       </div>
 
       <div class="stats">
-        <article class="admin-only"><small>Total Students</small><b id="studentCount">0</b></article>
-        <article><small>Available Courses</small><b id="courseCount">0</b></article>
+        <article class="admin-only"><small data-i18n="totalStudents">Total Students</small><b id="studentCount">0</b></article>
+        <article><small data-i18n="availableCourses">Available Courses</small><b id="courseCount">0</b></article>
         <article><small id="regStatLabel">Registrations</small><b id="registrationCount">0</b></article>
       </div>
 
@@ -95,11 +100,11 @@
 
     <section id="students" class="page admin-only">
       <div class="toolbar">
-        <div><h2>Students</h2><p>Manage university student records.</p></div>
-        <button class="primary" id="addStudent">+ Add Student</button>
+        <div><h2 data-i18n="students">Students</h2><p data-i18n="manageStudents">Manage university student records.</p></div>
+        <button class="primary" id="addStudent" data-i18n="addStudent">+ Add Student</button>
       </div>
       <div class="panel">
-        <input id="studentSearch" placeholder="Search students...">
+        <input id="studentSearch" data-i18n-ph="searchStudents" placeholder="Search students...">
         <div id="studentsTable"></div>
       </div>
     </section>
@@ -107,19 +112,33 @@
     <section id="courses" class="page">
       <div class="toolbar">
         <div><h2 id="coursesTitle">Courses</h2><p id="coursesSub">Available university courses.</p></div>
-        <button class="primary admin-only" id="addCourse">+ Add Course</button>
+        <button class="primary admin-only" id="addCourse" data-i18n="addCourse">+ Add Course</button>
       </div>
       <div id="courseCards" class="cards"></div>
     </section>
 
     <section id="registrations" class="page">
       <div class="toolbar">
-        <div><h2>Registrations</h2><p>Track students enrolled in courses.</p></div>
-        <button class="primary" id="addRegistration">+ New Registration</button>
+        <div><h2 data-i18n="registrations">Registrations</h2><p data-i18n="trackStudents">Track students enrolled in courses.</p></div>
+        <button class="primary" id="addRegistration" data-i18n="newRegistration">+ New Registration</button>
       </div>
       <div class="panel">
-        <input id="registrationSearch" placeholder="Search registrations...">
+        <input id="registrationSearch" data-i18n-ph="searchRegistrations" placeholder="Search registrations...">
         <div id="registrationsTable"></div>
+      </div>
+    </section>
+
+    <section id="profile" class="page student-only">
+      <div class="toolbar">
+        <div><h2 data-i18n="profile">Profile</h2><p data-i18n="profileSub">Edit your name and photo.</p></div>
+      </div>
+      <div class="panel profile-panel">
+        <div class="avatar" id="profileAvatar">?</div>
+        <form id="profileForm">
+          <label data-i18n="fullName">Full Name<input id="profileName" required></label>
+          <label data-i18n="photo">Photo<input id="profilePhoto" type="file" accept="image/*"></label>
+          <button class="primary" data-i18n="save">Save</button>
+        </form>
       </div>
     </section>
 
@@ -131,14 +150,14 @@
 <dialog id="studentDialog">
   <form id="studentForm">
     <button type="button" class="x" data-close="studentDialog">×</button>
-    <small>STUDENT RECORD</small>
+    <small data-i18n="studentRecord">STUDENT RECORD</small>
     <h2 id="studentDialogTitle">Add New Student</h2>
     <input type="hidden" id="editStudentId">
-    <label>Full Name<input id="studentName" required></label>
-    <label>Email Address<input id="studentEmail" type="email" required></label>
-    <label>Student ID<input id="studentId" required></label>
-    <label>Password<input id="studentPass" required></label>
-    <button class="primary">Save Student</button>
+    <label data-i18n="fullName">Full Name<input id="studentName" required></label>
+    <label data-i18n="emailAddress">Email Address<input id="studentEmail" type="email" required></label>
+    <label data-i18n="studentId">Student ID<input id="studentId" required></label>
+    <label data-i18n="password">Password<input id="studentPass" required></label>
+    <button class="primary" data-i18n="save">Save</button>
   </form>
 </dialog>
 
@@ -146,11 +165,11 @@
 <dialog id="registrationDialog">
   <form id="registrationForm">
     <button type="button" class="x" data-close="registrationDialog">×</button>
-    <small>COURSE ENROLLMENT</small>
-    <h2>New Registration</h2>
-    <label>Select Student<select id="regStudent" required></select></label>
-    <label>Select Course<select id="regCourse" required></select></label>
-    <button class="primary">Confirm Registration</button>
+    <small data-i18n="courseEnrollment">COURSE ENROLLMENT</small>
+    <h2 data-i18n="newRegistrationTitle">New Registration</h2>
+    <label data-i18n="selectStudent">Select Student<select id="regStudent" required></select></label>
+    <label data-i18n="selectCourse">Select Course<select id="regCourse" required></select></label>
+    <button class="primary" data-i18n="confirmRegistration">Confirm Registration</button>
   </form>
 </dialog>
 
@@ -158,18 +177,18 @@
 <dialog id="courseDialog">
   <form id="courseForm">
     <button type="button" class="x" data-close="courseDialog">×</button>
-    <small>COURSE RECORD</small>
+    <small data-i18n="courseRecord">COURSE RECORD</small>
     <h2 id="courseDialogTitle">Add New Course</h2>
     <input type="hidden" id="editCourseId">
-    <label>Code<input id="courseCode" required></label>
-    <label>Name<input id="courseName" required></label>
-    <label>Doctor<select id="regCourseDoctor" required></select></label>
-    <label>Credits<input id="courseCredits" type="number" min="1" max="6" required></label>
-    <label>Day<input id="courseDay" placeholder="e.g. Sunday"></label>
-    <label>Time<input id="courseTime" placeholder="e.g. 09:00-11:00"></label>
-    <label>Seats<input id="courseSeats" type="number" min="1" required></label>
-    <label>Description<input id="courseDesc" required></label>
-    <button class="primary">Save Course</button>
+    <label data-i18n="code">Code<input id="courseCode" required></label>
+    <label data-i18n="name">Name<input id="courseName" required></label>
+    <label data-i18n="doctor">Doctor<select id="regCourseDoctor" required></select></label>
+    <label data-i18n="credits">Credits<input id="courseCredits" type="number" min="1" max="6" required></label>
+    <label data-i18n="day">Day<input id="courseDay" data-i18n-ph="dayPh" placeholder="e.g. Sunday"></label>
+    <label data-i18n="time">Time<input id="courseTime" data-i18n-ph="timePh" placeholder="e.g. 09:00-11:00"></label>
+    <label data-i18n="seats">Seats<input id="courseSeats" type="number" min="1" required></label>
+    <label data-i18n="description">Description<input id="courseDesc" required></label>
+    <button class="primary" data-i18n="save">Save</button>
   </form>
 </dialog>
 
@@ -177,6 +196,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 <script src="data.js"></script>
+<script src="i18n.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

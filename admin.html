@@ -15,14 +15,18 @@
 <div id="gate" class="login">
   <div class="login-card">
     <div class="login-brand">
-      <div class="logo">C</div>
-      <div class="brand-text"><strong>Chi students</strong><small>ADMIN AREA</small></div>
+      <div class="logo"><span class="chi">chi</span><span class="students">students</span></div>
+      <div class="brand-text"><strong>Chi students</strong><small data-i18n="adminArea">ADMIN AREA</small></div>
     </div>
     <form id="gateForm" class="login-form">
-      <label>Password<input id="gatePass" type="password" required></label>
-      <button class="primary">Enter</button>
-      <p class="hint">هذه كلمة مرور بسيطة لمنع العبث فقط — ليست أماناً حقيقياً.</p>
+      <label data-i18n="password">Password<input id="gatePass" type="password" required></label>
+      <button class="primary" data-i18n="enter">Enter</button>
+      <p class="hint" data-i18n="gateHint">هذه كلمة مرور بسيطة لمنع العبث فقط — ليست أماناً حقيقياً.</p>
     </form>
+    <div class="gate-controls">
+      <button class="icon-btn" id="themeToggle" title="Dark mode">🌙</button>
+      <button class="icon-btn" id="langToggle" title="Language">عربي</button>
+    </div>
   </div>
 </div>
 
@@ -31,33 +35,47 @@
   <header class="admin-head">
     <div class="head-title">
       <small>CHI STUDENTS — MANAGEMENT</small>
-      <h1>إدارة المواد والدكاترة</h1>
+      <h1 data-i18n="manageTitle">إدارة المواد والدكاترة</h1>
     </div>
     <div class="admin-head-actions">
-      <button class="btn-sm btn-danger" id="resetDefaults">استرجاع البيانات الأصلية</button>
-      <a class="btn-sm btn-edit" href="index.html">العودة للموقع</a>
+      <button class="icon-btn" id="themeToggle2" title="Dark mode">🌙</button>
+      <button class="icon-btn" id="langToggle2" title="Language">عربي</button>
+      <button class="btn-sm btn-danger" id="resetDefaults" data-i18n="resetDefaults">استرجاع البيانات الأصلية</button>
+      <a class="btn-sm btn-edit" href="index.html" data-i18n="backToSite">العودة للموقع</a>
     </div>
   </header>
+
+  <section class="panel site-image-panel">
+    <h3 data-i18n="siteImage">Site Image</h3>
+    <p class="muted" data-i18n="imageHint">Choose an image to show on the home page.</p>
+    <div class="site-image-row">
+      <img id="siteImagePreview" class="site-image-preview" src="hero.png" alt="">
+      <div class="site-image-controls">
+        <input id="siteImageFile" type="file" accept="image/*">
+        <button class="primary" id="siteImageSave" data-i18n="changeImage">Change Site Image</button>
+      </div>
+    </div>
+  </section>
 
   <div class="admin-grid">
     <!-- Courses -->
     <section class="panel">
-      <h3>المواد (Courses)</h3>
+      <h3 data-i18n="courses">المواد (Courses)</h3>
       <form id="courseForm" class="inline-form">
         <input type="hidden" id="editCourseId">
         <div class="grid2">
-          <label>Code<input id="courseCode" required></label>
-          <label>Name<input id="courseName" required></label>
-          <label>Doctor<select id="courseDoctor" required></select></label>
-          <label>Credits<input id="courseCredits" type="number" min="1" max="6" required></label>
-          <label>Day<input id="courseDay" placeholder="Sunday"></label>
-          <label>Time<input id="courseTime" placeholder="09:00-11:00"></label>
-          <label>Seats<input id="courseSeats" type="number" min="1" required></label>
-          <label>Description<input id="courseDesc" required></label>
+          <label data-i18n="code">Code<input id="courseCode" required></label>
+          <label data-i18n="name">Name<input id="courseName" required></label>
+          <label data-i18n="doctor">Doctor<select id="courseDoctor" required></select></label>
+          <label data-i18n="credits">Credits<input id="courseCredits" type="number" min="1" max="6" required></label>
+          <label data-i18n="day">Day<input id="courseDay" data-i18n-ph="dayPh" placeholder="Sunday"></label>
+          <label data-i18n="time">Time<input id="courseTime" data-i18n-ph="timePh" placeholder="09:00-11:00"></label>
+          <label data-i18n="seats">Seats<input id="courseSeats" type="number" min="1" required></label>
+          <label data-i18n="description">Description<input id="courseDesc" required></label>
         </div>
         <div class="form-actions">
-          <button class="primary" id="courseSave">Save Course</button>
-          <button type="button" class="btn-sm btn-edit" id="courseCancel" hidden>Cancel</button>
+          <button class="primary" id="courseSave" data-i18n="save">Save Course</button>
+          <button type="button" class="btn-sm btn-edit" id="courseCancel" data-i18n="cancel" hidden>Cancel</button>
         </div>
       </form>
       <div id="coursesTable"></div>
@@ -65,17 +83,17 @@
 
     <!-- Doctors -->
     <section class="panel">
-      <h3>الدكاترة (Doctors)</h3>
+      <h3 data-i18n="doctors">الدكاترة (Doctors)</h3>
       <form id="doctorForm" class="inline-form">
         <input type="hidden" id="editDoctorId">
         <div class="grid2">
-          <label>Name<input id="doctorName" required></label>
-          <label>Department<input id="doctorDept" required></label>
-          <label>Email<input id="doctorEmail" type="email" required></label>
+          <label data-i18n="name">Name<input id="doctorName" required></label>
+          <label data-i18n="department">Department<input id="doctorDept" required></label>
+          <label data-i18n="emailAddress">Email<input id="doctorEmail" type="email" required></label>
         </div>
         <div class="form-actions">
-          <button class="primary" id="doctorSave">Save Doctor</button>
-          <button type="button" class="btn-sm btn-edit" id="doctorCancel" hidden>Cancel</button>
+          <button class="primary" id="doctorSave" data-i18n="save">Save Doctor</button>
+          <button type="button" class="btn-sm btn-edit" id="doctorCancel" data-i18n="cancel" hidden>Cancel</button>
         </div>
       </form>
       <div id="doctorsTable"></div>
@@ -89,6 +107,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 <script src="data.js"></script>
+<script src="i18n.js"></script>
 <script src="admin.js"></script>
 </body>
 </html>
