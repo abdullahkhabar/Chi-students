@@ -91,7 +91,7 @@ DB.subscribe(()=>{if(currentUser)render()});
 function page(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
   document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));
-  $('title').textContent=id[0].toUpperCase()+id.slice(1);
+  $('title').textContent=t(id);
   if(id==='profile')openProfile();
   closeMenu();
 }

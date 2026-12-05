@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -19,7 +19,7 @@
       <div class="brand-text"><strong>Chi students</strong><small data-i18n="adminArea">ADMIN AREA</small></div>
     </div>
     <form id="gateForm" class="login-form">
-      <label data-i18n="password">Password<input id="gatePass" type="password" required></label>
+      <label><span data-i18n="password">Password</span><input id="gatePass" type="password" required></label>
       <button class="primary" data-i18n="enter">Enter</button>
       <p class="hint" data-i18n="gateHint">هذه كلمة مرور بسيطة لمنع العبث فقط — ليست أماناً حقيقياً.</p>
     </form>
@@ -64,17 +64,17 @@
       <form id="courseForm" class="inline-form">
         <input type="hidden" id="editCourseId">
         <div class="grid2">
-          <label data-i18n="code">Code<input id="courseCode" required></label>
-          <label data-i18n="name">Name<input id="courseName" required></label>
-          <label data-i18n="doctor">Doctor<select id="courseDoctor" required></select></label>
-          <label data-i18n="credits">Credits<input id="courseCredits" type="number" min="1" max="6" required></label>
-          <label data-i18n="day">Day<input id="courseDay" data-i18n-ph="dayPh" placeholder="Sunday"></label>
-          <label data-i18n="time">Time<input id="courseTime" data-i18n-ph="timePh" placeholder="09:00-11:00"></label>
-          <label data-i18n="seats">Seats<input id="courseSeats" type="number" min="1" required></label>
-          <label data-i18n="description">Description<input id="courseDesc" required></label>
+          <label><span data-i18n="code">Code</span><input id="courseCode" required></label>
+          <label><span data-i18n="name">Name</span><input id="courseName" required></label>
+          <label><span data-i18n="doctor">Doctor</span><select id="courseDoctor" required></select></label>
+          <label><span data-i18n="credits">Credits</span><input id="courseCredits" type="number" min="1" max="6" required></label>
+          <label><span data-i18n="day">Day</span><input id="courseDay" data-i18n-ph="dayPh" placeholder="Sunday"></label>
+          <label><span data-i18n="time">Time</span><input id="courseTime" data-i18n-ph="timePh" placeholder="09:00-11:00"></label>
+          <label><span data-i18n="seats">Seats</span><input id="courseSeats" type="number" min="1" required></label>
+          <label><span data-i18n="description">Description</span><input id="courseDesc" required></label>
         </div>
         <div class="form-actions">
-          <button class="primary" id="courseSave" data-i18n="save">Save Course</button>
+          <button class="primary" id="courseSave" data-i18n="saveCourse">Save Course</button>
           <button type="button" class="btn-sm btn-edit" id="courseCancel" data-i18n="cancel" hidden>Cancel</button>
         </div>
       </form>
@@ -87,12 +87,12 @@
       <form id="doctorForm" class="inline-form">
         <input type="hidden" id="editDoctorId">
         <div class="grid2">
-          <label data-i18n="name">Name<input id="doctorName" required></label>
-          <label data-i18n="department">Department<input id="doctorDept" required></label>
-          <label data-i18n="emailAddress">Email<input id="doctorEmail" type="email" required></label>
+          <label><span data-i18n="name">Name</span><input id="doctorName" required></label>
+          <label><span data-i18n="department">Department</span><input id="doctorDept" required></label>
+          <label><span data-i18n="emailAddress">Email</span><input id="doctorEmail" type="email" required></label>
         </div>
         <div class="form-actions">
-          <button class="primary" id="doctorSave" data-i18n="save">Save Doctor</button>
+          <button class="primary" id="doctorSave" data-i18n="saveDoctor">Save Doctor</button>
           <button type="button" class="btn-sm btn-edit" id="doctorCancel" data-i18n="cancel" hidden>Cancel</button>
         </div>
       </form>

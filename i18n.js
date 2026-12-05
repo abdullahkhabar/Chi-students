@@ -50,7 +50,9 @@ const I18N={
     manageTitle:'إدارة المواد والدكاترة',adminArea:'ADMIN AREA',
     profile:'البروفايل',profileSub:'عدّل اسمك وصورتك الشخصية.',photo:'الصورة الشخصية',
     profileSaved:'تم تحديث البروفايل.',siteImage:'صورة الموقع',changeImage:'تغيير صورة الموقع',
-    imageUpdated:'تم تحديث الصورة.',imageHint:'اختر صورة لعرضها في الصفحة الرئيسية.'
+    imageUpdated:'تم تحديث الصورة.',imageHint:'اختر صورة لعرضها في الصفحة الرئيسية.',
+    universityManagement:'إدارة الجامعة',
+    footer:'Chi students • مبنية بـ HTML و CSS و JavaScript'
   },
   en:{
     admin:'Admin',student:'Student',username:'Username',password:'Password',
@@ -102,7 +104,9 @@ const I18N={
     manageTitle:'Courses & Doctors Management',adminArea:'ADMIN AREA',
     profile:'Profile',profileSub:'Edit your name and photo.',photo:'Photo',
     profileSaved:'Profile updated.',siteImage:'Site Image',changeImage:'Change Site Image',
-    imageUpdated:'Image updated.',imageHint:'Choose an image to show on the home page.'
+    imageUpdated:'Image updated.',imageHint:'Choose an image to show on the home page.',
+    universityManagement:'UNIVERSITY MANAGEMENT',
+    footer:'Chi students • Built with HTML, CSS and JavaScript'
   }
 };
 

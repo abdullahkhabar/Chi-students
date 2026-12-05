@@ -198,6 +198,21 @@ body.dark .btn-edit{background:#0c2a3a;color:#7dd3fc}
 body.dark .btn-danger{background:#3b1414;color:#fca5a5}
 body.dark .stats article::after{opacity:.15}
 body.dark .course{border-top-color:var(--primary)}
+body.dark .login-tabs{background:#0f1830}
+body.dark .ltab{color:var(--muted)}
+body.dark .ltab.active{background:var(--surface);color:#6ee7b7}
+body.dark #toast{background:#334155;color:#fff}
+body.dark .btn-register:disabled{background:#1e293b;color:#64748b}
+body.dark dialog .x{background:#1e293b;color:var(--muted)}
+body.dark input::placeholder{color:#64748b}
+body.dark .course .seats{color:#6ee7b7}
+body.dark .course .seats.full{color:#fca5a5}
+body.dark .course .meta{color:#7dd3fc}
+body.dark .site-image-preview{background:#0b1220}
+body.dark .avatar{box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
+body.dark .admin-head{border-color:var(--line)}
+body.dark .panel,body.dark .stats article,body.dark .course{background:var(--surface)}
+body.dark .icon-btn:hover{color:#6ee7b7}
 
 /* Hide admin elements in student mode */
 .student-mode .admin-only{display:none!important}
