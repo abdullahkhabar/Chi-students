@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chi students | التسجيل الأكاديمي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== Login Screen ===== -->
+<div id="login" class="login">
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="logo">C</div>
+      <div class="brand-text"><strong>Chi students</strong><small>STUDENT PORTAL</small></div>
+    </div>
+    <div class="login-tabs">
+      <button class="ltab active" data-role="admin">Admin</button>
+      <button class="ltab" data-role="student">Student</button>
+    </div>
+
+    <form id="adminLogin" class="login-form">
+      <label>Username<input id="adminUser" autocomplete="username" required></label>
+      <label>Password<input id="adminPass" type="password" autocomplete="current-password" required></label>
+      <button class="primary">Login as Admin</button>
+      <p class="hint">Default: <b>admin</b> / <b>admin123</b></p>
+    </form>
+
+    <form id="studentLogin" class="login-form" hidden>
+      <label>Student ID<input id="stuId" required></label>
+      <label>Password<input id="stuPass" type="password" required></label>
+      <button class="primary">Login as Student</button>
+      <p class="hint">Use the ID and password created by the admin.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ===== App ===== -->
+<div class="app" id="app" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">C</div>
+      <div class="brand-text"><strong>Chi students</strong><small>STUDENT PORTAL</small></div>
+      <button class="menu-close" id="menuClose" aria-label="إغلاق">×</button>
+    </div>
+    <nav>
+      <button class="nav active" data-page="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav admin-only" data-page="students"><span>♙</span> Students</button>
+      <button class="nav" data-page="courses"><span>▤</span> <span class="lbl">Courses</span></button>
+      <button class="nav" data-page="registrations"><span>☷</span> Registrations</button>
+    </nav>
+    <div class="admin">
+      <span class="dot"></span>
+      <span id="roleLabel">Administrator</span>
+      <button id="logout" class="logout" title="Logout">⏻</button>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+  <main>
+    <header>
+      <button class="menu-btn" id="menuBtn" aria-label="القائمة">☰</button>
+      <div class="head-title">
+        <small>UNIVERSITY MANAGEMENT</small>
+        <h1 id="title">Dashboard</h1>
+      </div>
+      <button class="primary admin-only" id="quick">+ New Registration</button>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="hero">
+        <div class="hero-text">
+          <small>ACADEMIC YEAR 2026 / 2027</small>
+          <h2 id="welcomeTitle">Welcome to Chi students</h2>
+          <p id="welcomeText">إدارة الطلاب والمقررات والتسجيلات في مكان واحد بكل سهولة.</p>
+        </div>
+        <div class="hero-img"><img id="heroImage" alt="Chi students" src="hero.png"></div>
+      </div>
+
+      <div class="stats">
+        <article class="admin-only"><small>Total Students</small><b id="studentCount">0</b></article>
+        <article><small>Available Courses</small><b id="courseCount">0</b></article>
+        <article><small id="regStatLabel">Registrations</small><b id="registrationCount">0</b></article>
+      </div>
+
+      <div class="panel">
+        <h3 id="recentTitle">Recent Registrations</h3>
+        <div id="recent"></div>
+      </div>
+    </section>
+
+    <section id="students" class="page admin-only">
+      <div class="toolbar">
+        <div><h2>Students</h2><p>Manage university student records.</p></div>
+        <button class="primary" id="addStudent">+ Add Student</button>
+      </div>
+      <div class="panel">
+        <input id="studentSearch" placeholder="Search students...">
+        <div id="studentsTable"></div>
+      </div>
+    </section>
+
+    <section id="courses" class="page">
+      <div class="toolbar">
+        <div><h2 id="coursesTitle">Courses</h2><p id="coursesSub">Available university courses.</p></div>
+        <button class="primary admin-only" id="addCourse">+ Add Course</button>
+      </div>
+      <div id="courseCards" class="cards"></div>
+    </section>
+
+    <section id="registrations" class="page">
+      <div class="toolbar">
+        <div><h2>Registrations</h2><p>Track students enrolled in courses.</p></div>
+        <button class="primary" id="addRegistration">+ New Registration</button>
+      </div>
+      <div class="panel">
+        <input id="registrationSearch" placeholder="Search registrations...">
+        <div id="registrationsTable"></div>
+      </div>
+    </section>
+
+    <footer>Chi students • Built with HTML, CSS and JavaScript</footer>
+  </main>
+</div>
+
+<!-- Student dialog -->
+<dialog id="studentDialog">
+  <form id="studentForm">
+    <button type="button" class="x" data-close="studentDialog">×</button>
+    <small>STUDENT RECORD</small>
+    <h2 id="studentDialogTitle">Add New Student</h2>
+    <input type="hidden" id="editStudentId">
+    <label>Full Name<input id="studentName" required></label>
+    <label>Email Address<input id="studentEmail" type="email" required></label>
+    <label>Student ID<input id="studentId" required></label>
+    <label>Password<input id="studentPass" required></label>
+    <button class="primary">Save Student</button>
+  </form>
+</dialog>
+
+<!-- Registration dialog -->
+<dialog id="registrationDialog">
+  <form id="registrationForm">
+    <button type="button" class="x" data-close="registrationDialog">×</button>
+    <small>COURSE ENROLLMENT</small>
+    <h2>New Registration</h2>
+    <label>Select Student<select id="regStudent" required></select></label>
+    <label>Select Course<select id="regCourse" required></select></label>
+    <button class="primary">Confirm Registration</button>
+  </form>
+</dialog>
+
+<!-- Course dialog -->
+<dialog id="courseDialog">
+  <form id="courseForm">
+    <button type="button" class="x" data-close="courseDialog">×</button>
+    <small>COURSE RECORD</small>
+    <h2 id="courseDialogTitle">Add New Course</h2>
+    <input type="hidden" id="editCourseId">
+    <label>Code<input id="courseCode" required></label>
+    <label>Name<input id="courseName" required></label>
+    <label>Teacher<input id="courseTeacher" required></label>
+    <label>Credits<input id="courseCredits" type="number" min="1" max="6" required></label>
+    <label>Description<input id="courseDesc" required></label>
+    <button class="primary">Save Course</button>
+  </form>
+</dialog>
+
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
